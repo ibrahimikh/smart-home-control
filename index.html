@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technolab Smart Home</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="loading-overlay" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="main-wrapper">
+        
+        <header class="glass-header">
+            <div class="brand">
+                <img src="logo.png" alt="Technolab Logo" class="brand-logo">
+                <div class="brand-text">
+                    <h1>technolab electronics</h1>
+                    <p>Home Automation</p>
+                </div>
+            </div>
+            <button class="settings-btn" onclick="showCredentialsModal()">
+                <i class="fas fa-sliders-h"></i>
+            </button>
+        </header>
+
+        <div class="status-bar" id="connectionStatus">
+            <span class="dot"></span> System Ready
+        </div>
+
+        <p id="lastSeen" style="text-align: center; font-size: 0.85rem; color: #ccc; margin-top: 5px; margin-bottom: 15px;">
+            Waiting for device signal...
+        </p>
+
+        <div class="card config-card" id="configSection">
+            <h2><i class="fas fa-link"></i> Connect Cloud</h2>
+            <form id="configForm">
+                <input type="password" id="apiKey" placeholder="Firebase API Key" required>
+                <input type="url" id="databaseURL" placeholder="Database URL" required>
+                <button type="submit" class="cta-button">Initialize System</button>
+            </form>
+        </div>
+
+        <div id="relaysSection" class="control-grid" style="display: none;"></div>
+
+        <footer class="glass-footer">
+            <p>Designed by Technolab Electronics</p>
+        </footer>
+
+    </div>
+
+    <div id="credentialsModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" onclick="closeCredentialsModal()">&times;</button>
+            </div>
+            <form id="credentialsForm">
+                <label>Update API Key</label>
+                <input type="password" id="newApiKey" required>
+                <label>Update Database URL</label>
+                <input type="url" id="newDatabaseURL" required>
+                <button type="submit" class="cta-button">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
